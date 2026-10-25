@@ -24,6 +24,7 @@ export const useIPCFramedStream = () => {
 
     pipe.on('data', (data) => {
       const parsed = b4a.toString(data)
+
       if (updaterPipeFrames.includes(parsed)) {
         updaterHandler(parsed)
         return
