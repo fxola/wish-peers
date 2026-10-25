@@ -36,7 +36,9 @@ export const useIPCFramedStream = () => {
       try {
         const message = JSON.parse(parsed)
         ipcClient.handleMessage(message)
-      } catch {}
+      } catch (e) {
+        console.log('[React Native] Parse error:', e)
+      }
     })
 
     pipe.on('error', (err) => console.error(err))

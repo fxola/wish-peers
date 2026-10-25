@@ -3,6 +3,7 @@
 import { useIPCFramedStream } from './hooks/useIPCFramedStream'
 import { UpdaterProvider } from './hooks/useUpdater'
 import { IPCProvider } from './ipc/context'
+import CreateEvent from './screens/create-event'
 import UpdaterScreen from './screens/updater-screen'
 
 const Root = () => {
@@ -14,7 +15,7 @@ const Root = () => {
 
   return (
     <IPCProvider client={client}>
-      <UpdaterScreen />
+      <CreateEvent />
     </IPCProvider>
   )
 }

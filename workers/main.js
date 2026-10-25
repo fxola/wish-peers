@@ -7,6 +7,8 @@ const path = require('bare-path')
 const dir = require('bare-storage')
 const Autopass = require('autopass')
 const { isBareKit } = require('which-runtime')
+const { parseWishpeersRequest } = require('./dto')
+const { handleWishpeersMessage } = require('./router')
 
 // mobile doesn't have the executable path (argv[0])
 // and the worker entry path (argv[1]) in the workers argv‘s
@@ -58,7 +60,14 @@ pipe.on('data', async (data) => {
     await pear.ready()
     await pear.updater.applyUpdate()
     pipe.write('pear:updateApplied')
+    return
+  }
+
+  const wishpeerRequest = parseWishpeersRequest(message)
+  if (wishpeerRequest) {
+    await handleWishpeersMessage(wishpeerRequest, (response) =>
+      pipe.write(JSON.stringify(response))
+    )
+    return
   } else console.log(message)
 })
-
-pipe.write('Hello from worker')
