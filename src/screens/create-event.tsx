@@ -1,6 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import React, { useState } from 'react'
 import { useIPC } from '../ipc/context'
+import { AppText } from '../shared/components/app-text'
+import { colors } from '../shared/theme/colors'
 
 const CreateEvent = () => {
   const ipc = useIPC()
@@ -24,10 +26,15 @@ const CreateEvent = () => {
   return (
     <View style={styles.container}>
       <Text>CreateEvent</Text>
+
       <Pressable onPress={testIPC} style={styles.button}>
-        <Text style={{ color: 'white' }}>Test IPC</Text>
+        <AppText variant='subheading' color='background'>
+          Create Event
+        </AppText>
       </Pressable>
-      <Text style={{ marginTop: 16 }}>{result}</Text>
+      <AppText variant='body' style={{ marginTop: 16 }}>
+        {result}
+      </AppText>
     </View>
   )
 }
@@ -41,7 +48,8 @@ const styles = StyleSheet.create({
     flex: 1
   },
   button: {
-    padding: 20,
-    backgroundColor: 'blue'
+    padding: 10,
+    borderRadius: 4,
+    backgroundColor: colors.primary
   }
 })
