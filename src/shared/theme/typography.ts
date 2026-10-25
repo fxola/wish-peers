@@ -27,7 +27,7 @@ export const typography = {
   body: {
     fontFamily: fonts.regular,
     fontSize: 17,
-    lineHeight: 26
+    lineHeight: 24
   },
   label: {
     fontFamily: fonts.regular,

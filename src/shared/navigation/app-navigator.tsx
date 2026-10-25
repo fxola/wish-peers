@@ -1,5 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import Home from '../../screens/home'
+import Home from '../../features/events/screens/home'
 import CreateEvent from '../../screens/create-event'
 import UpdateApp from '../../screens/updater-screen'
 
