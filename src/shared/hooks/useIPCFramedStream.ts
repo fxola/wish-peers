@@ -3,8 +3,8 @@ import PearRuntime from 'pear-mobile'
 
 import FramedStream from 'framed-stream'
 import b4a from 'b4a'
-import bundle from '../worker.bundle.js'
-import { version, upgrade, name, productName } from '../../package.json'
+import bundle from '../../worker.bundle.js'
+import { version, upgrade, name, productName } from '../../../package.json'
 import { useUpdater } from './useUpdater'
 import { IPCClient } from '../ipc/client'
 const appName = productName ?? name

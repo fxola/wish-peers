@@ -1,4 +1,4 @@
-/** @typedef {import('../src/ipc/protocol').IPCOperation} IPCOperation */
+/** @typedef {import('../src/shared/ipc/protocol').IPCOperation} IPCOperation */
 
 /**
  * @type {Partial<Record<IPCOperation, (payload: any) => Promise<any>>>}

@@ -1,8 +1,8 @@
 /* global __DEV__ */
 
-import { useIPCFramedStream } from './hooks/useIPCFramedStream'
-import { UpdaterProvider } from './hooks/useUpdater'
-import { IPCProvider } from './ipc/context'
+import { useIPCFramedStream } from './shared/hooks/useIPCFramedStream'
+import { UpdaterProvider } from './shared/hooks/useUpdater'
+import { IPCProvider } from './shared/ipc/context'
 import CreateEvent from './screens/create-event'
 import UpdaterScreen from './screens/updater-screen'
 import { useFonts } from 'expo-font'

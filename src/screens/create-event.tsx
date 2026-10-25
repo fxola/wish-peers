@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import React, { useState } from 'react'
-import { useIPC } from '../ipc/context'
+import { useIPC } from '../shared/ipc/context'
 import { AppText } from '../shared/components/app-text'
 import { colors } from '../shared/theme/colors'
 

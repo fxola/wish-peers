@@ -1,7 +1,7 @@
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { version } from '../../package.json'
-import { useUpdater } from '../hooks/useUpdater'
+import { useUpdater } from '../shared/hooks/useUpdater'
 import { LinearGradient } from 'expo-linear-gradient'
 import { StatusBar } from 'expo-status-bar'
 
