@@ -1,0 +1,27 @@
+import { createNavigationContainerRef } from '@react-navigation/native'
+import { ROUTES, RootStackParamList } from './routes'
+
+class NavigationRouter {
+  readonly ref = createNavigationContainerRef<RootStackParamList>()
+
+  private get isReady(): boolean {
+    return this.ref.isReady()
+  }
+
+  goHome = () => {
+    if (!this.isReady) return
+    this.ref.navigate(ROUTES.HOME)
+  }
+
+  goToCreateEvent = () => {
+    if (!this.isReady) return
+    this.ref.navigate(ROUTES.CREATE_EVENT)
+  }
+
+  goBack = () => {
+    if (!this.isReady || !this.ref.canGoBack()) return
+    this.ref.goBack()
+  }
+}
+
+export const Router = new NavigationRouter()

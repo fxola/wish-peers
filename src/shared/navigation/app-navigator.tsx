@@ -1,0 +1,23 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import Home from '../../screens/home'
+import CreateEvent from '../../screens/create-event'
+import UpdateApp from '../../screens/updater-screen'
+
+import { ROUTES, RootStackParamList } from './routes'
+
+const Stack = createNativeStackNavigator<RootStackParamList>()
+
+export function AppNavigator() {
+  return (
+    <Stack.Navigator
+      initialRouteName={ROUTES.HOME}
+      screenOptions={{
+        headerShown: false
+      }}
+    >
+      <Stack.Screen name={ROUTES.HOME} component={Home} />
+      <Stack.Screen name={ROUTES.CREATE_EVENT} component={CreateEvent} />
+      <Stack.Screen name={ROUTES.UPDATE_APP} component={UpdateApp} />
+    </Stack.Navigator>
+  )
+}

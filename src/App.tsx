@@ -3,11 +3,13 @@
 import { useIPCFramedStream } from './shared/hooks/useIPCFramedStream'
 import { UpdaterProvider } from './shared/hooks/useUpdater'
 import { IPCProvider } from './shared/ipc/context'
-import CreateEvent from './screens/create-event'
-import UpdaterScreen from './screens/updater-screen'
 import { useFonts } from 'expo-font'
 import { LuckiestGuy_400Regular } from '@expo-google-fonts/luckiest-guy'
 import { PTSansCaption_400Regular } from '@expo-google-fonts/pt-sans-caption'
+import { NavigationContainer } from '@react-navigation/native'
+import { AppNavigator } from './shared/navigation/app-navigator'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { Router } from './shared/navigation/router'
 
 const Root = () => {
   const client = useIPCFramedStream()
@@ -18,24 +20,32 @@ const Root = () => {
 
   return (
     <IPCProvider client={client}>
-      <CreateEvent />
+      <AppNavigator />
     </IPCProvider>
   )
 }
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     LuckiestGuy_400Regular,
     PTSansCaption_400Regular
   })
 
-  if (!fontsLoaded) {
+  if (!fontsLoaded && !fontError) {
     return null
   }
 
+  if (fontError) {
+    throw fontError
+  }
+
   return (
-    <UpdaterProvider>
-      <Root />
-    </UpdaterProvider>
+    <SafeAreaProvider>
+      <UpdaterProvider>
+        <NavigationContainer ref={Router.ref}>
+          <Root />
+        </NavigationContainer>
+      </UpdaterProvider>
+    </SafeAreaProvider>
   )
 }
