@@ -1,5 +1,7 @@
 import { format, parseISO } from 'date-fns'
 import { RouteProp, useRoute } from '@react-navigation/native'
+
+import { useCreateGiftController } from '@/features/gifts/hooks/use-create-gift-controller'
 import { RootStackParamList, ROUTES } from '@/shared/navigation/routes'
 
 export interface WishlistGift {
@@ -46,11 +48,11 @@ export const useEventDetailController = () => {
   const route = useRoute<RouteProp<RootStackParamList, typeof ROUTES.EVENT_DETAIL>>()
   const { event } = route.params
   const isOwner = event.isOwner
+  const addGift = useCreateGiftController(event.id)
   const emptyText = isOwner
     ? "Add a gift you'd love and give your friends a little inspiration."
     : 'No gift has been added yet. Check back later.'
 
-  const addGift = () => {}
   const claimGift = (id: string) => {}
   const releaseGift = (id: string) => {}
 
@@ -63,10 +65,13 @@ export const useEventDetailController = () => {
       gifts: gifts,
       giftCount: gifts.length,
       isOwner,
-      emptyText
+      emptyText,
+      addGift: addGift.vm
     },
     actions: {
-      addGift,
+      addGift: addGift.actions.open,
+      closeaddGift: addGift.actions.close,
+      saveGift: addGift.actions.save,
       claimGift,
       releaseGift
     }

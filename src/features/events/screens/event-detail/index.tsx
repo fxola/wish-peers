@@ -1,5 +1,7 @@
 import React from 'react'
 import { FlatList, StyleSheet, View } from 'react-native'
+
+import { AddGiftModal } from '@/features/gifts/components/add-gift-modal'
 import { AppScreen } from '@/shared/components/app-screen'
 import { Router } from '@/shared/navigation/router'
 import { spacing } from '@/shared/theme/colors'
@@ -35,10 +37,17 @@ export default function EventDetail() {
             isOwner={vm.isOwner}
             event={vm.event}
             giftCount={vm.giftCount}
-            onAddGift={() => {}}
+            onAddGift={actions.addGift}
           />
         }
         ListEmptyComponent={<WishlistEmpty emptyText={vm.emptyText} />}
+      />
+      <AddGiftModal
+        visible={vm.addGift.visible}
+        control={vm.addGift.control}
+        isSubmitting={vm.addGift.isSubmitting}
+        onClose={actions.closeaddGift}
+        onSave={actions.saveGift}
       />
     </AppScreen>
   )
@@ -48,6 +57,7 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: spacing.l,
     paddingTop: spacing.m,
+    marginTop: spacing.l,
     paddingBottom: spacing.xl * 2
   },
   separator: {
