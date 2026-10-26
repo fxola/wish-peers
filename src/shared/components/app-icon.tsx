@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react'
 import { colors } from '../theme/colors'
 import { useThemeColors } from '../hooks/useThemeColors'
 
-type IconName = ComponentProps<typeof Lucide>['name']
+export type IconName = ComponentProps<typeof Lucide>['name']
 
 type ThemeColor = keyof typeof colors.themes.light
 type BrandColor = Exclude<keyof typeof colors, 'themes'>

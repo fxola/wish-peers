@@ -1,8 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { CreateEventFormValues, createEventSchema, Event } from '../../../schema'
+import { CreateEventFormValues, createEventSchema } from '../../../schema'
 import { Alert } from 'react-native'
 import { useIPC } from '@/shared/ipc/context'
+import { Router } from '@/shared/navigation/router'
 
 export const useCreateEventController = () => {
   const ipc = useIPC()
@@ -23,8 +24,9 @@ export const useCreateEventController = () => {
 
   const onSubmit = async (data: CreateEventFormValues) => {
     try {
-      const res = await ipc.request<Event>('wishpeers:events.create', { ...data })
-      console.log({ res })
+      // const result = await ipc.request<Event>('wishpeers:events.create', { ...data })
+      // console.log({ result })
+      Router.goToEventDetail('')
     } catch (error) {
       Alert.alert(
         'Unable to create event',

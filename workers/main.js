@@ -39,18 +39,25 @@ if (updaterConfig.updates !== false) {
 }
 
 const wishPeerApp = bootstrap(pear.storage)
+wishPeerApp.catch((error) => {
+  console.error('[Wishpeers] Bootstrap failed:', error)
+})
 
 pear.updater.on('updating', () => pipe.write('updating'))
 pear.updater.on('updated', () => pipe.write('updated'))
 pear.on('minver-required', () => pipe.write('minver-required')) // for mobile store update notification
 
 goodbye(async () => {
-  await wishPeerAutoPass.close()
-  await wishPeerStore.close()
-
-  await swarm.destroy()
-  await pear.close()
-  await store.close()
+  try {
+    const app = await wishPeerApp
+    await app.close()
+  } catch (error) {
+    console.error('[Wishpeers] Cleanup error:', error)
+  } finally {
+    await swarm.destroy()
+    await pear.close()
+    await store.close()
+  }
 })
 
 pipe.on('data', async (data) => {
@@ -73,9 +80,9 @@ pipe.on('data', async (data) => {
     } catch (error) {
       pipe.write(
         JSON.stringify({
-          id: request.id,
+          id: wishpeerRequest.id,
           type: 'response',
-          operation: request.operation,
+          operation: wishpeerRequest.operation,
           success: false,
           error: {
             code: 'WORKER_ERROR',

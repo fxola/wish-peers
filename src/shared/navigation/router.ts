@@ -18,6 +18,11 @@ class NavigationRouter {
     this.ref.navigate(ROUTES.CREATE_EVENT)
   }
 
+  goToEventDetail = (id: string) => {
+    if (!this.isReady) return
+    this.ref.navigate(ROUTES.EVENT_DETAIL, { id })
+  }
+
   goToJoinEvent = () => {
     if (!this.isReady) return
     this.ref.navigate(ROUTES.JOIN_EVENT)

@@ -27,8 +27,7 @@ export default function CreateEvent({}) {
         >
           <AppIcon name='chevron-left' size={24} />
         </Pressable>
-
-        <AppText variant='heading'>Event Details</AppText>
+        <AppText variant='heading'>Create</AppText>
         <View style={styles.headerSpacer} />
       </View>
 
