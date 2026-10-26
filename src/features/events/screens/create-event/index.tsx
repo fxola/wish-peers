@@ -1,5 +1,5 @@
 import React from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { Controller } from 'react-hook-form'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 
@@ -8,25 +8,24 @@ import { AppButton } from '@/shared/components/app-button'
 import { AppText } from '@/shared/components/app-text'
 import { colors, spacing } from '@/shared/theme/colors'
 import { AppIcon } from '@/shared/components/app-icon'
+import { AppIconButton } from '@/shared/components/app-icon-button'
 import { Router } from '@/shared/navigation/router'
 import { AppDatePicker } from '@/shared/components/app-datepicker'
 import { AppTextInput } from '@/shared/components/app-textinput'
 import { useCreateEventController } from './hooks/use-create-event-controller'
 
-export default function CreateEvent({}) {
+export default function CreateEvent() {
   const { vm, actions } = useCreateEventController()
 
   return (
     <AppScreen>
       <View style={styles.header}>
-        <Pressable
-          onPress={Router.goBack}
-          accessibilityRole='button'
+        <AppIconButton
+          icon='chevron-left'
           accessibilityLabel='Go back'
-          style={styles.backButton}
-        >
-          <AppIcon name='chevron-left' size={24} />
-        </Pressable>
+          size={24}
+          onPress={Router.goBack}
+        />
         <AppText variant='heading'>Create</AppText>
         <View style={styles.headerSpacer} />
       </View>
@@ -138,14 +137,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.softLilac
   },
   headerSpacer: {
     width: 40

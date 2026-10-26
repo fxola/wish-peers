@@ -1,18 +1,15 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { CreateEventFormValues, createEventSchema, Event } from '../../../schema'
 import { Alert } from 'react-native'
-import { useIPC } from '@/shared/ipc/context'
+
 import { Router } from '@/shared/navigation/router'
+import { useCreateEventMutation } from './use-create-event-mutation'
+import { CreateEventFormValues, createEventSchema } from '../../../schema'
 
 export const useCreateEventController = () => {
-  const ipc = useIPC()
+  const { mutateAsync, isPending } = useCreateEventMutation()
 
-  const {
-    control,
-    handleSubmit,
-    formState: { isSubmitting }
-  } = useForm({
+  const { control, handleSubmit } = useForm({
     resolver: zodResolver(createEventSchema),
     mode: 'onBlur',
     defaultValues: {
@@ -24,7 +21,7 @@ export const useCreateEventController = () => {
 
   const onSubmit = async (data: CreateEventFormValues) => {
     try {
-      const event = await ipc.request<Event>('wishpeers:events.create', { ...data })
+      const event = await mutateAsync(data)
       Router.goToEventDetail(event)
     } catch (error) {
       Alert.alert(
@@ -36,7 +33,7 @@ export const useCreateEventController = () => {
 
   return {
     vm: {
-      isSubmitting,
+      isSubmitting: isPending,
       control
     },
     actions: {

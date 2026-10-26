@@ -1,9 +1,8 @@
 import React from 'react'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
-import { AppIcon } from '@/shared/components/app-icon'
+import { AppIconButton } from '@/shared/components/app-icon-button'
 import { AppText } from '@/shared/components/app-text'
-import { useThemeColors } from '@/shared/hooks/useThemeColors'
 import { spacing } from '@/shared/theme/colors'
 
 interface Props {
@@ -12,39 +11,22 @@ interface Props {
 }
 
 export function EventDetailHeader({ onBackPress, onInvitePress }: Props) {
-  const theme = useThemeColors()
-
   return (
     <View style={styles.header}>
-      <Pressable
-        onPress={onBackPress}
-        accessibilityRole='button'
+      <AppIconButton
+        icon='chevron-left'
         accessibilityLabel='Go back'
-        hitSlop={4}
-        style={({ pressed }) => [
-          styles.headerButton,
-          { backgroundColor: theme.secondary },
-          pressed && styles.pressed
-        ]}
-      >
-        <AppIcon name='chevron-left' size={24} />
-      </Pressable>
+        size={24}
+        onPress={onBackPress}
+      />
       <AppText variant='heading' style={styles.headerTitle}>
         Event Details
       </AppText>
-      <Pressable
-        onPress={onInvitePress}
-        accessibilityRole='button'
+      <AppIconButton
+        icon='user-plus-2'
         accessibilityLabel='Invite friends'
-        hitSlop={4}
-        style={({ pressed }) => [
-          styles.headerButton,
-          { backgroundColor: theme.secondary },
-          pressed && styles.pressed
-        ]}
-      >
-        <AppIcon name='user-plus-2' size={20} />
-      </Pressable>
+        onPress={onInvitePress}
+      />
     </View>
   )
 }
@@ -61,15 +43,5 @@ const styles = StyleSheet.create({
   headerTitle: {
     flexShrink: 1,
     textAlign: 'center'
-  },
-  headerButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  pressed: {
-    opacity: 0.7
   }
 })

@@ -1,8 +1,10 @@
 /* global __DEV__ */
 
+import { QueryClientProvider } from '@tanstack/react-query'
 import { useIPCFramedStream } from './shared/hooks/useIPCFramedStream'
 import { UpdaterProvider } from './shared/hooks/useUpdater'
 import { IPCProvider } from './shared/ipc/context'
+import { queryClient } from './shared/query/query-client'
 import { useFonts } from 'expo-font'
 import { LuckiestGuy_400Regular } from '@expo-google-fonts/luckiest-guy'
 import { PTSansCaption_400Regular } from '@expo-google-fonts/pt-sans-caption'
@@ -20,9 +22,11 @@ const Root = () => {
   }
 
   return (
-    <IPCProvider client={client}>
-      <AppNavigator />
-    </IPCProvider>
+    <QueryClientProvider client={queryClient}>
+      <IPCProvider client={client}>
+        <AppNavigator />
+      </IPCProvider>
+    </QueryClientProvider>
   )
 }
 

@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: spacing.l,
     paddingTop: spacing.m,
-    paddingBottom: spacing.l
+    paddingBottom: spacing.xl * 2
   },
   separator: {
     height: spacing.m
