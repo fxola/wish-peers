@@ -30,6 +30,7 @@ export interface Event {
   name: string
   description?: string
   ownerId: string
+  isOwner: boolean
   date: string
   createdAt: string
 }

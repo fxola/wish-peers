@@ -1,3 +1,5 @@
+import type { Event } from '../../features/events/schema'
+
 export const ROUTES = {
   HOME: 'Home',
   CREATE_EVENT: 'CreateEvent',
@@ -9,7 +11,7 @@ export const ROUTES = {
 export type RootStackParamList = {
   [ROUTES.HOME]: undefined
   [ROUTES.CREATE_EVENT]: undefined
-  [ROUTES.EVENT_DETAIL]: { id: string }
+  [ROUTES.EVENT_DETAIL]: { event: Event }
   [ROUTES.JOIN_EVENT]: undefined
   [ROUTES.UPDATE_APP]: undefined
 }

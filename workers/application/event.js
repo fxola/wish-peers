@@ -9,11 +9,20 @@ class EventService {
   async create(payload) {
     try {
       const event = createEvent(payload, this.ownerId)
-      return this.repository.create(event)
+      const createdEvent = await this.repository.create(event)
+      return createdEvent
     } catch (e) {
       console.log({ e })
       throw e
     }
+  }
+
+  async list() {
+    const events = await this.repository.list()
+
+    return events
+      .map((e) => ({ ...e, isOwner: e.ownerId === this.ownerId }))
+      .sort((a, b) => a.date.localeCompare(b.date))
   }
 }
 

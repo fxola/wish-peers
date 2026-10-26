@@ -1,4 +1,5 @@
 import { createNavigationContainerRef } from '@react-navigation/native'
+import type { Event } from '../../features/events/schema'
 import { ROUTES, RootStackParamList } from './routes'
 
 class NavigationRouter {
@@ -18,9 +19,9 @@ class NavigationRouter {
     this.ref.navigate(ROUTES.CREATE_EVENT)
   }
 
-  goToEventDetail = (id: string) => {
+  goToEventDetail = (event: Event) => {
     if (!this.isReady) return
-    this.ref.navigate(ROUTES.EVENT_DETAIL, { id })
+    this.ref.navigate(ROUTES.EVENT_DETAIL, { event })
   }
 
   goToJoinEvent = () => {

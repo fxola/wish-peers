@@ -8,6 +8,9 @@ function createHandlers(useCases) {
   return {
     'wishpeers:events.create': (payload) => {
       return useCases.events.create(payload)
+    },
+    'wishpeers:events.list': () => {
+      return useCases.events.list()
     }
   }
 }

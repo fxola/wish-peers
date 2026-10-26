@@ -2,8 +2,6 @@ import { format, parseISO } from 'date-fns'
 import { RouteProp, useRoute } from '@react-navigation/native'
 import { RootStackParamList, ROUTES } from '@/shared/navigation/routes'
 
-export type PreviewRole = 'owner' | 'contributor'
-
 export interface WishlistGift {
   id: string
   name: string
@@ -46,26 +44,21 @@ const gifts: WishlistGift[] = [
 
 export const useEventDetailController = () => {
   const route = useRoute<RouteProp<RootStackParamList, typeof ROUTES.EVENT_DETAIL>>()
-  const { id } = route.params
-  console.log({ id })
-
-  const addGift = () => {}
-  const claimGift = (id: string) => {}
-  const releaseGift = (id: string) => {}
-  const isOwner = false
+  const { event } = route.params
+  const isOwner = event.isOwner
   const emptyText = isOwner
     ? "Add a gift you'd love and give your friends a little inspiration."
     : 'No gift has been added yet. Check back later.'
 
+  const addGift = () => {}
+  const claimGift = (id: string) => {}
+  const releaseGift = (id: string) => {}
+
   return {
     vm: {
       event: {
-        id: '022',
-        name: "Bolu's Birthday",
-        date: format(parseISO('2026-11-14'), 'EEEE, MMMM d, yyyy'),
-        description: 'Another trip around the sun!',
-        ownerId: '33333',
-        createdAt: '2020-20-01'
+        ...event,
+        date: format(parseISO(event.date), 'EEEE, MMMM d, yyyy')
       },
       gifts: gifts,
       giftCount: gifts.length,

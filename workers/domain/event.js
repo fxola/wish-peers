@@ -41,6 +41,7 @@ function createEvent(input, ownerId) {
     date: result.date,
     description: result.description,
     ownerId,
+    isOwner: true,
     createdAt: new Date().toISOString()
   }
 }

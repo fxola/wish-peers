@@ -1,4 +1,4 @@
-export const OPERATIONS = ['wishpeers:events.create'] as const
+export const OPERATIONS = ['wishpeers:events.create', 'wishpeers:events.list'] as const
 export const NOTIFICATIONS = ['wishpeers:events.changed'] as const
 
 export type IPCOperation = (typeof OPERATIONS)[number]
