@@ -5,7 +5,19 @@ const palette = {
   primarySubtle: '#F2EAFE',
   primaryDeep: '#381477',
   softLilac: '#D9C2FF',
-  primaryPressedLight: '#C49CFF'
+  primaryPressedLight: '#C49CFF',
+  muted: '#999999',
+  error: '#DC2626',
+  border: 'rgba(128,128,128,0.25)'
+} as const
+
+export const spacing = {
+  xs: 4,
+  s: 8,
+  m: 16,
+  l: 24,
+  xl: 40,
+  xxl: 64
 } as const
 
 export const colors = {

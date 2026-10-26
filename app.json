@@ -14,7 +14,8 @@
             "minSdkVersion": 29
           }
         }
-      ]
+      ],
+      ["@react-native-community/datetimepicker"]
     ],
     "splash": {
       "image": "./assets/splash-icon.png",

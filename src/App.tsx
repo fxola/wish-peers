@@ -9,6 +9,7 @@ import { PTSansCaption_400Regular } from '@expo-google-fonts/pt-sans-caption'
 import { NavigationContainer } from '@react-navigation/native'
 import { AppNavigator } from './shared/navigation/app-navigator'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { KeyboardProvider } from 'react-native-keyboard-controller'
 import { Router } from './shared/navigation/router'
 
 const Root = () => {
@@ -41,11 +42,13 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <UpdaterProvider>
-        <NavigationContainer ref={Router.ref}>
-          <Root />
-        </NavigationContainer>
-      </UpdaterProvider>
+      <KeyboardProvider>
+        <UpdaterProvider>
+          <NavigationContainer ref={Router.ref}>
+            <Root />
+          </NavigationContainer>
+        </UpdaterProvider>
+      </KeyboardProvider>
     </SafeAreaProvider>
   )
 }
