@@ -4,7 +4,9 @@ const Autopass = require('autopass')
 const Corestore = require('corestore')
 
 const { EventRepository } = require('./infra/event-repository')
+const { GiftRepository } = require('./infra/gift-repository')
 const { EventService } = require('./application/event')
+const { GiftService } = require('./application/gift')
 const { createHandlers } = require('./controller')
 
 async function bootstrap(pearStorage) {
@@ -15,10 +17,15 @@ async function bootstrap(pearStorage) {
     await autoPassInstance.ready()
     const ownerId = b4a.toString(autoPassInstance.writerKey, 'hex')
 
-    const repository = new EventRepository(autoPassInstance)
-    const eventService = new EventService(repository, ownerId)
+    const eventRepository = new EventRepository(autoPassInstance)
+    const giftRepository = new GiftRepository(autoPassInstance)
+
+    const eventService = new EventService(eventRepository, ownerId)
+    const giftService = new GiftService(giftRepository, eventRepository, ownerId)
+
     const handlers = createHandlers({
-      events: eventService
+      events: eventService,
+      gifts: giftService
     })
 
     return {

@@ -10,6 +10,15 @@ class EventRepository {
     return event
   }
 
+  async get(id) {
+    const result = await this.autopass.get(`${this.#namespace}:${id}`)
+    if (!result?.value) {
+      return null
+    }
+
+    return JSON.parse(result.value)
+  }
+
   async list() {
     const results = await this.autopass.list().toArray()
 
