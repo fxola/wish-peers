@@ -24,3 +24,12 @@ export const createEventSchema = z.object({
 })
 
 export type CreateEventFormValues = z.infer<typeof createEventSchema>
+
+export interface Event {
+  id: string
+  name: string
+  description?: string
+  ownerId: string
+  date: string
+  createdAt: string
+}

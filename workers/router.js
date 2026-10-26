@@ -1,6 +1,4 @@
-const { handlers } = require('./controller')
-
-const handleWishpeersMessage = async (message, send) => {
+const handleWishpeersMessage = async (message, handlers, send) => {
   const { id, operation, payload } = message
 
   try {

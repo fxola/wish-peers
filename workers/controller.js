@@ -1,13 +1,15 @@
 /** @typedef {import('../src/shared/ipc/protocol').IPCOperation} IPCOperation */
 
 /**
- * @type {Partial<Record<IPCOperation, (payload: any) => Promise<any>>>}
+ * @param {{ events: import('./application/event').EventService }} useCases
  */
-const handlers = {
-  'wishpeers:events.create': async (payload) => {
-    return {
-      message: `Pong from Bare worker!, with payload: ${JSON.stringify(payload, null, 2)}`
+function createHandlers(useCases) {
+  /** @type {Partial<Record<IPCOperation, (payload: any) => Promise<any>>>} */
+  return {
+    'wishpeers:events.create': (payload) => {
+      return useCases.events.create(payload)
     }
   }
 }
-module.exports = { handlers }
+
+module.exports = { createHandlers }

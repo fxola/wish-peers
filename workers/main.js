@@ -5,10 +5,10 @@ const goodbye = require('graceful-goodbye')
 const FramedStream = require('framed-stream')
 const path = require('bare-path')
 const dir = require('bare-storage')
-const Autopass = require('autopass')
 const { isBareKit } = require('which-runtime')
 const { parseWishpeersRequest } = require('./dto')
 const { handleWishpeersMessage } = require('./router')
+const { bootstrap } = require('./composition')
 
 // mobile doesn't have the executable path (argv[0])
 // and the worker entry path (argv[1]) in the workers argv‘s
@@ -38,17 +38,16 @@ if (updaterConfig.updates !== false) {
   })
 }
 
-console.log('Application storage::', pear.storage)
-console.log('wishpeer storage::', path.join(pear.storage, 'wishpeer'))
-const wishPeerStore = new Corestore(path.join(pear.storage, 'wishpeer'))
-const wishPeerAutoPass = new Autopass(wishPeerStore)
-console.log({ wishPeerAutoPass })
+const wishPeerApp = bootstrap(pear.storage)
 
 pear.updater.on('updating', () => pipe.write('updating'))
 pear.updater.on('updated', () => pipe.write('updated'))
 pear.on('minver-required', () => pipe.write('minver-required')) // for mobile store update notification
 
 goodbye(async () => {
+  await wishPeerAutoPass.close()
+  await wishPeerStore.close()
+
   await swarm.destroy()
   await pear.close()
   await store.close()
@@ -64,10 +63,26 @@ pipe.on('data', async (data) => {
   }
 
   const wishpeerRequest = parseWishpeersRequest(message)
+
   if (wishpeerRequest) {
-    await handleWishpeersMessage(wishpeerRequest, (response) =>
-      pipe.write(JSON.stringify(response))
-    )
-    return
+    try {
+      const { handlers } = await wishPeerApp
+      await handleWishpeersMessage(wishpeerRequest, handlers, (response) =>
+        pipe.write(JSON.stringify(response))
+      )
+    } catch (error) {
+      pipe.write(
+        JSON.stringify({
+          id: request.id,
+          type: 'response',
+          operation: request.operation,
+          success: false,
+          error: {
+            code: 'WORKER_ERROR',
+            message: error instanceof Error ? error.message : 'Worker initialization failed'
+          }
+        })
+      )
+    }
   } else console.log(message)
 })
