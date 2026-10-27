@@ -38,7 +38,6 @@ export class IPCClient {
     if (!validIPCMessage) {
       return
     }
-
     if (message.type === 'response') {
       const request = this.pending.get(message.id)
       if (!request) return

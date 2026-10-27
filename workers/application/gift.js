@@ -21,6 +21,17 @@ class GiftService {
 
     return this.giftRepository.create(gift, event.groupId)
   }
+
+  async list({ eventId }) {
+    const event = await this.eventRepository.get(eventId)
+
+    if (!event) {
+      throw new Error('Event not found')
+    }
+
+    const result = await this.giftRepository.list(event.id, event.groupId)
+    return result
+  }
 }
 
 module.exports = { GiftService }

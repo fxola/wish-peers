@@ -59,7 +59,7 @@ interface Props {
 }
 
 export function WishlistItemStatus({ gift, onClaim, onRelease }: Props) {
-  const config = statusConfig[gift.status]
+  const config = statusConfig[gift.status] || statusConfig['available']
   const actionLabel = config.action === 'claim' ? 'Claim' : 'Release'
   const onAction = config.action === 'claim' ? onClaim : onRelease
 
