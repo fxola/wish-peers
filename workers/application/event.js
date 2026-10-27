@@ -1,18 +1,17 @@
 const { createEvent } = require('../domain/event')
 
 class EventService {
-  constructor(repository, ownerId) {
+  constructor(repository) {
     this.repository = repository
-    this.ownerId = ownerId
   }
 
   async create(payload) {
     try {
-      const event = createEvent(payload, this.ownerId)
-      const createdEvent = await this.repository.create(event)
+      const { groupId, ownerId } = await this.repository.allocate()
+      const event = createEvent(payload, ownerId)
+      const createdEvent = await this.repository.create(event, groupId)
       return createdEvent
     } catch (e) {
-      console.log({ e })
       throw e
     }
   }
@@ -21,7 +20,7 @@ class EventService {
     const events = await this.repository.list()
 
     return events
-      .map((e) => ({ ...e, isOwner: e.ownerId === this.ownerId }))
+      .map((e) => ({ ...e, isOwner: e.ownerId === this.repository.getWriterId(e.groupId) }))
       .sort((a, b) => a.date.localeCompare(b.date))
   }
 }

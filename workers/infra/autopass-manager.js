@@ -8,7 +8,7 @@ class AutoPassManager {
     this.autopassInstances = new Map()
   }
 
-  getStoragePath(groupId) {
+  _getStoragePath(groupId) {
     if (groupId === 'personal') {
       return path.join(this.pearStorage, 'wishpeer')
     }
@@ -16,11 +16,12 @@ class AutoPassManager {
   }
 
   async open(groupId = 'personal') {
-    if (this.autopassInstances.has(groupId)) {
-      return this.autopassInstances.get(groupId).autopass
+    const existing = this.get(groupId)
+    if (existing) {
+      return existing
     }
 
-    const storagePath = this.getStoragePath(groupId)
+    const storagePath = this._getStoragePath(groupId)
     const corestore = new Corestore(storagePath)
     const autopass = new Autopass(corestore)
 
@@ -34,12 +35,35 @@ class AutoPassManager {
     }
   }
 
+  async create(groupId) {
+    if (this.autopassInstances.has(groupId)) {
+      throw new Error('Group is already open')
+    }
+
+    const storage = this._getStoragePath(groupId)
+    const corestore = new Corestore(storage)
+    const autopass = new Autopass(corestore)
+
+    try {
+      await autopass.ready()
+
+      this.autopassInstances.set(groupId, {
+        corestore,
+        autopass
+      })
+
+      return autopass
+    } catch (error) {
+      await Promise.allSettled([autopass.close(), corestore.close()])
+      throw error
+    }
+  }
+
   get(groupId = 'personal') {
     return this.autopassInstances.get(groupId)?.autopass ?? null
   }
 
   async pair(groupId, invite) {
-    console.log({ groupId, invite })
     if (typeof groupId !== 'string' || groupId === 'personal') {
       throw new Error('Invalid group ID')
     }
@@ -48,7 +72,7 @@ class AutoPassManager {
       throw new Error('This group is already open')
     }
 
-    const storagePath = this.getStoragePath(groupId)
+    const storagePath = this._getStoragePath(groupId)
     const corestore = new Corestore(storagePath)
     const pairing = Autopass.pair(corestore, invite)
     try {

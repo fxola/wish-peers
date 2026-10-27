@@ -1,30 +1,72 @@
+const b4a = require('b4a')
+const crypto = require('hypercore-crypto')
+
 class EventRepository {
-  constructor(autopass) {
-    this.autopass = autopass
+  constructor(autopassManager, groupRegistry) {
+    this.autopassManager = autopassManager
+    this.groupRegistry = groupRegistry
   }
 
   #namespace = 'events'
 
-  async create(event) {
-    await this.autopass.add(`${this.#namespace}:${event.id}`, JSON.stringify(event))
-    return event
+  async create(event, groupId) {
+    const autopass = this._getAutopass(groupId)
+    await autopass.add(`${this.#namespace}:${event.id}`, JSON.stringify(event))
+
+    await this.groupRegistry.add({
+      id: groupId,
+      eventId: event.id,
+      role: 'owner'
+    })
+
+    return { ...event, groupId }
   }
 
-  async get(id) {
-    const result = await this.autopass.get(`${this.#namespace}:${id}`)
-    if (!result?.value) {
-      return null
+  async get(eventId) {
+    const events = await this.list()
+    return events.find((event) => event.id === eventId) ?? null
+  }
+
+  _getAutopass(groupId) {
+    const autopass = this.autopassManager.get(groupId)
+    if (!autopass) {
+      throw new Error(`Autopass group not open: ${groupId}`)
     }
 
-    return JSON.parse(result.value)
+    return autopass
+  }
+
+  async allocate() {
+    const groupId = b4a.toString(crypto.randomBytes(16), 'hex')
+    const autopass = await this.autopassManager.create(groupId)
+
+    return {
+      groupId,
+      ownerId: b4a.toString(autopass.writerKey, 'hex')
+    }
+  }
+
+  async listByGroup(groupId) {
+    const autopass = this._getAutopass(groupId)
+    const entries = await autopass.list().toArray()
+    return entries
+      .filter((entry) => entry.key.startsWith(this.#namespace) && entry.value)
+      .map((entry) => ({
+        ...JSON.parse(entry.value),
+        groupId
+      }))
   }
 
   async list() {
-    const results = await this.autopass.list().toArray()
+    const groups = await this.groupRegistry.list()
+    const groupIds = [...groups.map((group) => group.id)]
+    const results = await Promise.all(groupIds.map((groupId) => this.listByGroup(groupId)))
+    return results.flat()
+  }
 
-    return results
-      .filter((r) => r.key.startsWith(this.#namespace) && r.value)
-      .map((r) => JSON.parse(r.value))
+  getWriterId(groupId) {
+    const autopass = this._getAutopass(groupId)
+    return b4a.toString(autopass.writerKey, 'hex')
   }
 }
 

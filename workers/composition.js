@@ -18,19 +18,18 @@ async function bootstrap(pearStorage) {
     const groups = await groupRegistry.list()
     console.log({ groups })
 
+    for (const group of groups) {
+      await autoPassManager.open(group.id)
+    }
+
     const ownerId = b4a.toString(personalAutopass.writerKey, 'hex')
 
-    const eventRepository = new EventRepository(personalAutopass)
+    const eventRepository = new EventRepository(autoPassManager, groupRegistry)
     const giftRepository = new GiftRepository(personalAutopass)
 
-    const eventService = new EventService(eventRepository, ownerId)
+    const eventService = new EventService(eventRepository)
     const giftService = new GiftService(giftRepository, eventRepository, ownerId)
-    const inviteService = new InviteService(
-      eventRepository,
-      autoPassManager,
-      groupRegistry,
-      ownerId
-    )
+    const inviteService = new InviteService(eventRepository, autoPassManager, groupRegistry)
 
     const handlers = createHandlers({
       events: eventService,

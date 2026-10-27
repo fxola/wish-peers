@@ -9,7 +9,7 @@ class GroupRegistry {
     const entries = await this.autopass.list().toArray()
 
     const groups = entries
-      .filter((entry) => entry.key.startsWith(this.#namespace))
+      .filter((entry) => entry.key.startsWith(this.#namespace) && entry.value)
       .map((entry) => JSON.parse(entry.value))
 
     return groups
@@ -17,7 +17,7 @@ class GroupRegistry {
 
   async add(group) {
     const key = `${this.#namespace}${group.id}`
-    this.autopass.add(key, JSON.stringify(group))
+    await this.autopass.add(key, JSON.stringify(group))
     return group
   }
 }

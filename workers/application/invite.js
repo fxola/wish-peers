@@ -2,34 +2,30 @@ const crypto = require('hypercore-crypto')
 const b4a = require('b4a')
 
 class InviteService {
-  constructor(eventRepository, autopassManager, groupRegistry, actorId) {
-    this.events = eventRepository
+  constructor(eventRepository, autopassManager, groupRegistry) {
+    this.eventRepository = eventRepository
     this.autopassManager = autopassManager
     this.groupRegistry = groupRegistry
-    this.actorId = actorId
     this.accepting = new Map()
   }
 
-  async create({ eventId, groupId = 'personal' } = {}) {
-    if (groupId !== 'personal') {
-      throw new Error('Unsupported group')
-    }
-
+  async create({ eventId } = {}) {
     if (typeof eventId !== 'string' || !eventId) {
       throw new Error('Event ID is required')
     }
 
-    const event = await this.events.get(eventId)
+    const event = await this.eventRepository.get(eventId)
 
     if (!event) {
       throw new Error('Event not found')
     }
 
-    if (event.ownerId !== this.actorId) {
+    const actorId = this.eventRepository.getWriterId(event.groupId)
+    if (event.ownerId !== actorId) {
       throw new Error('Only the event owner can create invitations')
     }
 
-    const invite = await this.autopassManager.createInvite(groupId)
+    const invite = await this.autopassManager.createInvite(event.groupId)
 
     return { eventId, invite }
   }
@@ -59,7 +55,7 @@ class InviteService {
   async _acceptInvitation(invite) {
     const groupId = b4a.toString(crypto.randomBytes(16), 'hex')
     await this.autopassManager.pair(groupId, invite)
-    await this.groupRegistry.add({ id: groupId })
+    await this.groupRegistry.add({ id: groupId, role: 'guest' })
     return { groupId }
   }
 }
