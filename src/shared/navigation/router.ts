@@ -24,6 +24,12 @@ class NavigationRouter {
     this.ref.navigate(ROUTES.EVENT_DETAIL, { event })
   }
 
+  replaceEventDetail = (event: Event) => {
+    if (!this.isReady) return
+
+    this.ref.dispatch(StackActions.replace(ROUTES.EVENT_DETAIL, { event }))
+  }
+
   goToJoinEvent = () => {
     if (!this.isReady) return
     this.ref.navigate(ROUTES.JOIN_EVENT)

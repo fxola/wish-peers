@@ -22,7 +22,7 @@ export const useCreateEventController = () => {
   const onSubmit = async (data: CreateEventFormValues) => {
     try {
       const event = await mutateAsync(data)
-      Router.goToEventDetail(event)
+      Router.replaceEventDetail(event)
     } catch (error) {
       Alert.alert(
         'Unable to create event',

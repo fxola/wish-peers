@@ -26,7 +26,7 @@ export default function CreateEvent() {
           size={24}
           onPress={Router.goBack}
         />
-        <AppText variant='heading'>Create</AppText>
+        <AppText variant='heading'>Create Event</AppText>
         <View style={styles.headerSpacer} />
       </View>
 
@@ -116,12 +116,7 @@ export default function CreateEvent() {
           )}
         />
 
-        <AppButton
-          title='Create your event'
-          size='lg'
-          loading={vm.isSubmitting}
-          onPress={actions.onSubmit}
-        />
+        <AppButton title='Create' size='lg' loading={vm.isSubmitting} onPress={actions.onSubmit} />
       </KeyboardAwareScrollView>
     </AppScreen>
   )
