@@ -22,6 +22,9 @@ function createHandlers(useCases) {
     },
     'wishpeers:events.createInvite': async (payload) => {
       return useCases.invites.create(payload)
+    },
+    'wishpeers:events.acceptInvite': (payload) => {
+      return useCases.invites.accept(payload)
     }
   }
 }

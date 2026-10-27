@@ -12,7 +12,7 @@ class AutoPassManager {
     if (groupId === 'personal') {
       return path.join(this.pearStorage, 'wishpeer')
     }
-    return path.join(this.storage, 'wishpeers', 'groups', groupId)
+    return path.join(this.pearStorage, 'wishpeers', 'groups', groupId)
   }
 
   async open(groupId = 'personal') {
@@ -39,6 +39,7 @@ class AutoPassManager {
   }
 
   async pair(groupId, invite) {
+    console.log({ groupId, invite })
     if (typeof groupId !== 'string' || groupId === 'personal') {
       throw new Error('Invalid group ID')
     }
@@ -60,8 +61,7 @@ class AutoPassManager {
     } catch (e) {
       await pairing.close()
       await corestore.close()
-
-      throw error
+      throw e
     }
   }
 
@@ -76,8 +76,13 @@ class AutoPassManager {
   async close() {
     for (let key of this.autopassInstances.values()) {
       const { corestore, autopass } = key
-      await autopass.close()
-      await corestore.close()
+      const results = await Promise.allSettled([autopass.close(), corestore.close()])
+
+      for (const result of results) {
+        if (result.status === 'rejected') {
+          console.error('[AutoPassManager] Cleanup failed:', result.reason)
+        }
+      }
     }
 
     this.autopassInstances.clear()

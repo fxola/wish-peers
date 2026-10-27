@@ -25,7 +25,12 @@ async function bootstrap(pearStorage) {
 
     const eventService = new EventService(eventRepository, ownerId)
     const giftService = new GiftService(giftRepository, eventRepository, ownerId)
-    const inviteService = new InviteService(eventRepository, autoPassManager, ownerId)
+    const inviteService = new InviteService(
+      eventRepository,
+      autoPassManager,
+      groupRegistry,
+      ownerId
+    )
 
     const handlers = createHandlers({
       events: eventService,

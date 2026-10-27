@@ -2,7 +2,8 @@ export const OPERATIONS = [
   'wishpeers:events.create',
   'wishpeers:events.list',
   'wishpeers:gifts.create',
-  'wishpeers:events.createInvite'
+  'wishpeers:events.createInvite',
+  'wishpeers:events.acceptInvite'
 ] as const
 export const NOTIFICATIONS = ['wishpeers:events.changed'] as const
 

@@ -1,8 +1,13 @@
+const crypto = require('hypercore-crypto')
+const b4a = require('b4a')
+
 class InviteService {
-  constructor(eventRepository, autopassManager, actorId) {
+  constructor(eventRepository, autopassManager, groupRegistry, actorId) {
     this.events = eventRepository
     this.autopassManager = autopassManager
+    this.groupRegistry = groupRegistry
     this.actorId = actorId
+    this.accepting = new Map()
   }
 
   async create({ eventId, groupId = 'personal' } = {}) {
@@ -27,6 +32,35 @@ class InviteService {
     const invite = await this.autopassManager.createInvite(groupId)
 
     return { eventId, invite }
+  }
+
+  async accept({ invite } = {}) {
+    if (typeof invite !== 'string' || !invite) {
+      throw new Error('Invitation code is required')
+    }
+
+    const code = invite.trim()
+
+    const existingOperation = this.accepting.get(code)
+    if (existingOperation) {
+      return existingOperation
+    }
+
+    const operation = this._acceptInvitation(code)
+    this.accepting.set(code, operation)
+
+    try {
+      return await operation
+    } finally {
+      this.accepting.delete(code)
+    }
+  }
+
+  async _acceptInvitation(invite) {
+    const groupId = b4a.toString(crypto.randomBytes(16), 'hex')
+    await this.autopassManager.pair(groupId, invite)
+    await this.groupRegistry.add({ id: groupId })
+    return { groupId }
   }
 }
 
