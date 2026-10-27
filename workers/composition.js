@@ -25,10 +25,10 @@ async function bootstrap(pearStorage) {
     const ownerId = b4a.toString(personalAutopass.writerKey, 'hex')
 
     const eventRepository = new EventRepository(autoPassManager, groupRegistry)
-    const giftRepository = new GiftRepository(personalAutopass)
+    const giftRepository = new GiftRepository(autoPassManager)
 
     const eventService = new EventService(eventRepository)
-    const giftService = new GiftService(giftRepository, eventRepository, ownerId)
+    const giftService = new GiftService(giftRepository, eventRepository)
     const inviteService = new InviteService(eventRepository, autoPassManager, groupRegistry)
 
     const handlers = createHandlers({

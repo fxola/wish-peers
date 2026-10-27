@@ -1,10 +1,9 @@
 const { createGift } = require('../domain/gift')
 
 class GiftService {
-  constructor(giftRepository, eventRepository, ownerId) {
+  constructor(giftRepository, eventRepository) {
     this.giftRepository = giftRepository
     this.eventRepository = eventRepository
-    this.ownerId = ownerId
   }
 
   async create(payload) {
@@ -15,11 +14,12 @@ class GiftService {
       throw new Error('Event not found')
     }
 
-    if (event.ownerId !== this.ownerId) {
+    const actorId = this.eventRepository.getWriterId(event.groupId)
+    if (event.ownerId !== actorId) {
       throw new Error('Only the event owner can add gifts')
     }
 
-    return this.giftRepository.create(gift)
+    return this.giftRepository.create(gift, event.groupId)
   }
 }
 
