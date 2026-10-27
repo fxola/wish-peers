@@ -9,6 +9,7 @@ import { Router } from '@/shared/navigation/router'
 import { spacing } from '@/shared/theme/colors'
 import { EmptyEvents } from './components/no-events'
 import { EventCard } from './components/event-card'
+import { EventActionsModal } from './components/event-actions-modal'
 import { useHomeController } from './hooks/use-home-controller'
 
 export default function Home() {
@@ -16,7 +17,7 @@ export default function Home() {
   const theme = useThemeColors()
 
   return (
-    <AppScreen>
+    <AppScreen edges={['top']}>
       <View style={styles.header}>
         <View style={styles.headerText}>
           <AppText variant='heading' accessibilityRole='header'>
@@ -32,8 +33,8 @@ export default function Home() {
         {vm.hasEvents ? (
           <AppIconButton
             icon='plus'
-            accessibilityLabel='Create event'
-            onPress={Router.goToCreateEvent}
+            accessibilityLabel='Open event options'
+            onPress={actions.openEventActions}
           />
         ) : null}
       </View>
@@ -72,6 +73,11 @@ export default function Home() {
           }
         />
       )}
+      <EventActionsModal
+        visible={vm.eventActionsVisible}
+        onClose={actions.closeEventActions}
+        onCreateEvent={actions.createEvent}
+      />
     </AppScreen>
   )
 }

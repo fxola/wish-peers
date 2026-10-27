@@ -1,7 +1,8 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useIsFocused } from '@react-navigation/native'
 import { format, parseISO } from 'date-fns'
 
+import { Router } from '@/shared/navigation/router'
 import { useEventsQuery } from './use-events-query'
 import type { Event } from '../../../schema'
 
@@ -19,6 +20,7 @@ const toHomeEvent = (event: Event): HomeEvent => ({
 })
 
 export const useHomeController = () => {
+  const [eventActionsVisible, setEventActionsVisible] = useState(false)
   const isFocused = useIsFocused()
   const { data, error, isError, isFetching, isPending, refetch } = useEventsQuery(isFocused)
 
@@ -42,15 +44,32 @@ export const useHomeController = () => {
     refetch()
   }
 
+  const openEventActions = () => {
+    setEventActionsVisible(true)
+  }
+
+  const closeEventActions = () => {
+    setEventActionsVisible(false)
+  }
+
+  const createEvent = () => {
+    Router.goToCreateEvent()
+    closeEventActions()
+  }
+
   return {
     vm: {
       events,
       status: getStatus(),
       error: getErrorMessage(),
-      hasEvents
+      hasEvents,
+      eventActionsVisible
     },
     actions: {
-      retry
+      retry,
+      openEventActions,
+      closeEventActions,
+      createEvent
     }
   }
 }
