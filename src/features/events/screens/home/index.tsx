@@ -7,7 +7,7 @@ import { AppText } from '@/shared/components/app-text'
 import { useThemeColors } from '@/shared/hooks/useThemeColors'
 import { Router } from '@/shared/navigation/router'
 import { spacing } from '@/shared/theme/colors'
-import { EmptyEvents } from '../../components/no-events'
+import { EmptyEvents } from './components/no-events'
 import { EventCard } from './components/event-card'
 import { useHomeController } from './hooks/use-home-controller'
 

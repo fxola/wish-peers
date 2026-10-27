@@ -8,7 +8,7 @@ import { spacing } from '@/shared/theme/colors'
 import { EventDetailHeader } from './components/header'
 import { WishlistEmpty } from './components/wishlist-empty'
 import { WishlistHeader } from './components/wishlist-header'
-import { WishlistItem } from './components/wishlist-item'
+import { WishlistItem } from '@/features/gifts/components/wishlist-item'
 import { useEventDetailController } from './hooks/use-event-detail-controller'
 
 export default function EventDetail() {

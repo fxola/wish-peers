@@ -1,4 +1,4 @@
-import { createNavigationContainerRef } from '@react-navigation/native'
+import { createNavigationContainerRef, StackActions } from '@react-navigation/native'
 import type { Event } from '../../features/events/schema'
 import { ROUTES, RootStackParamList } from './routes'
 

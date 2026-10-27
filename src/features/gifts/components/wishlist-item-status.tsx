@@ -5,7 +5,7 @@ import { AppButton } from '@/shared/components/app-button'
 import { AppIcon, IconName } from '@/shared/components/app-icon'
 import { AppText } from '@/shared/components/app-text'
 import { colors, spacing } from '@/shared/theme/colors'
-import type { WishlistGift } from '../hooks/use-event-detail-controller'
+import type { WishlistGift } from '../../events/screens/event-detail/hooks/use-event-detail-controller'
 
 interface StatusPresentation {
   icon: IconName

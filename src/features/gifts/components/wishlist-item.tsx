@@ -6,7 +6,7 @@ import { AppIcon } from '@/shared/components/app-icon'
 import { AppText } from '@/shared/components/app-text'
 import { useThemeColors } from '@/shared/hooks/useThemeColors'
 import { colors, spacing } from '@/shared/theme/colors'
-import type { WishlistGift } from '../hooks/use-event-detail-controller'
+import type { WishlistGift } from '../../events/screens/event-detail/hooks/use-event-detail-controller'
 import { WishlistItemStatus } from './wishlist-item-status'
 
 interface Props {
