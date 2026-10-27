@@ -38,6 +38,41 @@ class AutoPassManager {
     return this.autopassInstances.get(groupId)?.autopass ?? null
   }
 
+  async pair(groupId, invite) {
+    if (typeof groupId !== 'string' || groupId === 'personal') {
+      throw new Error('Invalid group ID')
+    }
+
+    if (this.autopassInstances.has(groupId)) {
+      throw new Error('This group is already open')
+    }
+
+    const storagePath = this.getStoragePath(groupId)
+    const corestore = new Corestore(storagePath)
+    const pairing = Autopass.pair(corestore, invite)
+    try {
+      const autopass = await pairing.finished()
+      await autopass.ready()
+
+      this.autopassInstances.set(groupId, { corestore, autopass })
+
+      return autopass
+    } catch (e) {
+      await pairing.close()
+      await corestore.close()
+
+      throw error
+    }
+  }
+
+  async createInvite(groupId = 'personal') {
+    const autopass = this.get(groupId)
+    if (!autopass) {
+      throw new Error('Autopass group not found')
+    }
+    return autopass.createInvite()
+  }
+
   async close() {
     for (let key of this.autopassInstances.values()) {
       const { corestore, autopass } = key

@@ -6,15 +6,18 @@ const { EventRepository } = require('./infra/event-repository')
 const { GiftRepository } = require('./infra/gift-repository')
 const { EventService } = require('./application/event')
 const { GiftService } = require('./application/gift')
+const { InviteService } = require('./application/invite')
 const { createHandlers } = require('./controller')
 
 async function bootstrap(pearStorage) {
   const autoPassManager = new AutoPassManager(pearStorage)
-  const personalAutopass = await autoPassManager.open('personal')
-  const groupRegistry = new GroupRegistry(personalAutopass)
-  const groups = await groupRegistry.list()
-  console.log({ groups })
+
   try {
+    const personalAutopass = await autoPassManager.open('personal')
+    const groupRegistry = new GroupRegistry(personalAutopass)
+    const groups = await groupRegistry.list()
+    console.log({ groups })
+
     const ownerId = b4a.toString(personalAutopass.writerKey, 'hex')
 
     const eventRepository = new EventRepository(personalAutopass)
@@ -22,20 +25,22 @@ async function bootstrap(pearStorage) {
 
     const eventService = new EventService(eventRepository, ownerId)
     const giftService = new GiftService(giftRepository, eventRepository, ownerId)
+    const inviteService = new InviteService(eventRepository, autoPassManager, ownerId)
 
     const handlers = createHandlers({
       events: eventService,
-      gifts: giftService
+      gifts: giftService,
+      invites: inviteService
     })
 
     return {
       handlers,
       async close() {
-        autoPassManager.close()
+        await autoPassManager.close()
       }
     }
   } catch (error) {
-    await Promise.allSettled([autoPassInstance.close(), wishPeerStore.close()])
+    await autoPassManager.close()
     throw error
   }
 }

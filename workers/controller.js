@@ -4,7 +4,9 @@
  * @param {{
  *   events: import('./application/event').EventService,
  *   gifts: import('./application/gift').GiftService
+ *   invites: import('./application/invite').InviteService
  * }} useCases
+ *
  */
 function createHandlers(useCases) {
   /** @type {Partial<Record<IPCOperation, (payload: any) => Promise<any>>>} */
@@ -17,6 +19,9 @@ function createHandlers(useCases) {
     },
     'wishpeers:gifts.create': (payload) => {
       return useCases.gifts.create(payload)
+    },
+    'wishpeers:events.createInvite': async (payload) => {
+      return useCases.invites.create(payload)
     }
   }
 }
