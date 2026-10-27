@@ -1,8 +1,7 @@
 const b4a = require('b4a')
-const path = require('bare-path')
-const Autopass = require('autopass')
-const Corestore = require('corestore')
 
+const { AutoPassManager } = require('./infra/autopass-manager')
+const { GroupRegistry } = require('./infra/group-registry')
 const { EventRepository } = require('./infra/event-repository')
 const { GiftRepository } = require('./infra/gift-repository')
 const { EventService } = require('./application/event')
@@ -10,15 +9,16 @@ const { GiftService } = require('./application/gift')
 const { createHandlers } = require('./controller')
 
 async function bootstrap(pearStorage) {
-  const wishPeerStore = new Corestore(path.join(pearStorage, 'wishpeer'))
-  const autoPassInstance = new Autopass(wishPeerStore)
-
+  const autoPassManager = new AutoPassManager(pearStorage)
+  const personalAutopass = await autoPassManager.open('personal')
+  const groupRegistry = new GroupRegistry(personalAutopass)
+  const groups = await groupRegistry.list()
+  console.log({ groups })
   try {
-    await autoPassInstance.ready()
-    const ownerId = b4a.toString(autoPassInstance.writerKey, 'hex')
+    const ownerId = b4a.toString(personalAutopass.writerKey, 'hex')
 
-    const eventRepository = new EventRepository(autoPassInstance)
-    const giftRepository = new GiftRepository(autoPassInstance)
+    const eventRepository = new EventRepository(personalAutopass)
+    const giftRepository = new GiftRepository(personalAutopass)
 
     const eventService = new EventService(eventRepository, ownerId)
     const giftService = new GiftService(giftRepository, eventRepository, ownerId)
@@ -31,8 +31,7 @@ async function bootstrap(pearStorage) {
     return {
       handlers,
       async close() {
-        await autoPassInstance.close()
-        await wishPeerStore.close()
+        autoPassManager.close()
       }
     }
   } catch (error) {
