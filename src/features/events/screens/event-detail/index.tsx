@@ -6,6 +6,7 @@ import { AppScreen } from '@/shared/components/app-screen'
 import { Router } from '@/shared/navigation/router'
 import { spacing } from '@/shared/theme/colors'
 import { EventDetailHeader } from './components/header'
+import { InviteFriendModal } from './components/invite-friend-modal'
 import { WishlistEmpty } from './components/wishlist-empty'
 import { WishlistHeader } from './components/wishlist-header'
 import { WishlistItem } from '@/features/gifts/components/wishlist-item'
@@ -20,7 +21,10 @@ export default function EventDetail() {
 
   return (
     <AppScreen edges={['top']}>
-      <EventDetailHeader onBackPress={Router.goBack} onInvitePress={() => {}} />
+      <EventDetailHeader
+        onBackPress={Router.goBack}
+        onInvitePress={vm.isOwner ? actions.openInvite : undefined}
+      />
       {vm.status === 'loading' ? (
         <View style={styles.state}>
           <ActivityIndicator color={theme.primary} size='large' />
@@ -48,6 +52,7 @@ export default function EventDetail() {
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           renderItem={({ item }) => (
             <WishlistItem
+              //@ts-ignore
               gift={item}
               isOwner={vm.isOwner}
               onEdit={() => {}}
@@ -72,6 +77,12 @@ export default function EventDetail() {
         isSubmitting={vm.addGift.isSubmitting}
         onClose={actions.closeaddGift}
         onSave={actions.saveGift}
+      />
+      <InviteFriendModal
+        {...vm.invite}
+        onClose={actions.closeInvite}
+        onGenerate={actions.generateInvite}
+        onCopy={actions.copyInvite}
       />
     </AppScreen>
   )

@@ -7,7 +7,7 @@ import { spacing } from '@/shared/theme/colors'
 
 interface Props {
   onBackPress: () => void
-  onInvitePress: () => void
+  onInvitePress?: () => void
 }
 
 export function EventDetailHeader({ onBackPress, onInvitePress }: Props) {
@@ -22,11 +22,15 @@ export function EventDetailHeader({ onBackPress, onInvitePress }: Props) {
       <AppText variant='heading' style={styles.headerTitle}>
         Event Details
       </AppText>
-      <AppIconButton
-        icon='user-plus-2'
-        accessibilityLabel='Invite friends'
-        onPress={onInvitePress}
-      />
+      {onInvitePress ? (
+        <AppIconButton
+          icon='user-plus-2'
+          accessibilityLabel='Invite friends'
+          onPress={onInvitePress}
+        />
+      ) : (
+        <View style={styles.headerSpacer} />
+      )}
     </View>
   )
 }
@@ -43,5 +47,8 @@ const styles = StyleSheet.create({
   headerTitle: {
     flexShrink: 1,
     textAlign: 'center'
+  },
+  headerSpacer: {
+    width: 40
   }
 })
