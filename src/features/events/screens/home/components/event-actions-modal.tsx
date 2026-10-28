@@ -1,6 +1,5 @@
 import React from 'react'
-import { ScrollView, StyleSheet, View } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { StyleSheet, View } from 'react-native'
 
 import { AppButton } from '@/shared/components/app-button'
 import { AppIconButton } from '@/shared/components/app-icon-button'
@@ -13,11 +12,11 @@ interface Props {
   visible: boolean
   onClose: () => void
   onCreateEvent: () => void
+  onJoinEvent: () => void
 }
 
-export function EventActionsModal({ visible, onClose, onCreateEvent }: Props) {
+export function EventActionsModal({ visible, onClose, onCreateEvent, onJoinEvent }: Props) {
   const theme = useThemeColors()
-  const { bottom } = useSafeAreaInsets()
 
   return (
     <AppModal
@@ -41,7 +40,13 @@ export function EventActionsModal({ visible, onClose, onCreateEvent }: Props) {
 
         <View style={styles.actions}>
           <AppButton title='Create an event' icon='plus' size='lg' onPress={onCreateEvent} />
-          <AppButton title='Join an event' icon='users' size='lg' variant='secondary' />
+          <AppButton
+            title='Join an event'
+            icon='users'
+            size='lg'
+            variant='secondary'
+            onPress={onJoinEvent}
+          />
         </View>
       </View>
     </AppModal>
@@ -58,9 +63,6 @@ const styles = StyleSheet.create({
     borderTopRightRadius: spacing.l,
     overflow: 'hidden'
   },
-  scroll: {
-    flexGrow: 0
-  },
   content: {
     padding: spacing.l,
     paddingBottom: spacing.xxl,
@@ -76,8 +78,5 @@ const styles = StyleSheet.create({
   },
   actions: {
     gap: spacing.m
-  },
-  centered: {
-    textAlign: 'center'
   }
 })

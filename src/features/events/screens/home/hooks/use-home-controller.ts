@@ -57,6 +57,11 @@ export const useHomeController = () => {
     closeEventActions()
   }
 
+  const joinEvent = () => {
+    Router.goToJoinEvent()
+    closeEventActions()
+  }
+
   return {
     vm: {
       events,
@@ -69,7 +74,8 @@ export const useHomeController = () => {
       retry,
       openEventActions,
       closeEventActions,
-      createEvent
+      createEvent,
+      joinEvent
     }
   }
 }

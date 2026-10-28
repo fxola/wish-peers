@@ -77,6 +77,7 @@ export default function Home() {
         visible={vm.eventActionsVisible}
         onClose={actions.closeEventActions}
         onCreateEvent={actions.createEvent}
+        onJoinEvent={actions.joinEvent}
       />
     </AppScreen>
   )

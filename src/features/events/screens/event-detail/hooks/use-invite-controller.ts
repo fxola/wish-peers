@@ -47,15 +47,14 @@ export const useInviteController = (eventId: string, isOwner: boolean) => {
 
     setIsCopied(false)
 
-    try {
-      const copied = await Clipboard.setStringAsync(inviteCode)
-      if (!copied) {
-        Alert.alert('Unable to copy invite code', 'Please try again.')
-        return
-      }
-      setIsCopied(true)
-    } finally {
+    const copied = await Clipboard.setStringAsync(inviteCode)
+
+    if (!copied) {
+      Alert.alert('Unable to copy invite code', 'Please try again.')
+      return
     }
+
+    setIsCopied(true)
   }
 
   return {

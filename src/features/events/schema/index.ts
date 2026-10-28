@@ -25,6 +25,16 @@ export const createEventSchema = z.object({
 
 export type CreateEventFormValues = z.infer<typeof createEventSchema>
 
+export const joinEventSchema = z.object({
+  invite: z
+    .string()
+    .trim()
+    .min(1, 'Invite code is required')
+    .length(106, 'Invite code must be 106 characters')
+})
+
+export type JoinEventFormValues = z.infer<typeof joinEventSchema>
+
 export interface Event {
   id: string
   name: string
