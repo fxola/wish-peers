@@ -26,6 +26,9 @@ function createHandlers(useCases) {
     'wishpeers:gifts.claim': (payload) => {
       return useCases.gifts.claim(payload)
     },
+    'wishpeers:gifts.listClaims': (payload) => {
+      return useCases.gifts.listClaims(payload)
+    },
     'wishpeers:events.createInvite': async (payload) => {
       return useCases.invites.create(payload)
     },

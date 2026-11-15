@@ -65,6 +65,27 @@ class GiftService {
     const claim = createClaim({ eventId, giftId, claimedBy })
     return await this.claimRepository.create(claim, event.groupId)
   }
+
+  async listClaims({ eventId }) {
+    if (!eventId) {
+      throw new Error('Event ID is required')
+    }
+
+    const event = await this.eventRepository.get(eventId)
+
+    if (!event) {
+      throw new Error('Event not found')
+    }
+
+    const claims = await this.claimRepository.list(eventId, event.groupId)
+
+    const currentWriterId = this.eventRepository.getWriterId(event.groupId)
+
+    return {
+      claims,
+      currentWriterId
+    }
+  }
 }
 
 module.exports = { GiftService }
