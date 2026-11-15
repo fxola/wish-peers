@@ -4,6 +4,7 @@ export const OPERATIONS = [
   'wishpeers:gifts.create',
   'wishpeers:gifts.list',
   'wishpeers:gifts.claim',
+  'wishpeers:gifts.listClaims',
   'wishpeers:events.createInvite',
   'wishpeers:events.acceptInvite'
 ] as const

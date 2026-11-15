@@ -3,7 +3,7 @@ import { RouteProp, useRoute } from '@react-navigation/native'
 
 import { useCreateGiftController } from '@/features/gifts/hooks/use-create-gift-controller'
 import { RootStackParamList, ROUTES } from '@/shared/navigation/routes'
-import { useGiftsQuery } from '@/features/gifts/hooks/use-gifts-query'
+import { useGiftClaimsQuery, useGiftsQuery } from '@/features/gifts/hooks/use-gifts-query'
 import { useMemo } from 'react'
 import { useInviteController } from './use-invite-controller'
 import { useGiftClaimMutation } from '@/features/gifts/hooks/use-gift-claim-mutation'
@@ -20,14 +20,15 @@ export const useEventDetailController = () => {
   const { claim } = useGiftClaimMutation()
   const invite = useInviteController(event.id, isOwner)
   const { data, isPending, error, isFetching, isError, refetch } = useGiftsQuery(event.id)
+  const { data: claimsResult } = useGiftClaimsQuery(event.id)
 
   const gifts = useMemo(() => {
     const result = (data ?? []).map((g) => ({
       ...g,
-      status: getGiftStatus(g.id, [], '')
+      status: getGiftStatus(g.id, claimsResult?.claims ?? [], claimsResult?.currentWriterId ?? '')
     }))
     return result
-  }, [data, getGiftStatus])
+  }, [data, getGiftStatus, claimsResult])
 
   const emptyText = isOwner
     ? "Add a gift you'd love and give your friends a little inspiration."

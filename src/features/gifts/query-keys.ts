@@ -1,3 +1,4 @@
 export const giftKeys = {
-  list: ['gifts'] as const
+  list: ['gifts'] as const,
+  listGiftClaims: ['giftClaims'] as const
 }
