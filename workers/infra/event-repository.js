@@ -59,7 +59,7 @@ class EventRepository {
 
   async list() {
     const groups = await this.groupRegistry.list()
-    const groupIds = [...groups.map((group) => group.id)]
+    const groupIds = groups.map((group) => group.id)
     const results = await Promise.all(groupIds.map((groupId) => this.listByGroup(groupId)))
     return results.flat()
   }

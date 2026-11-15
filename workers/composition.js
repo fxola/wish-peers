@@ -1,8 +1,7 @@
-const b4a = require('b4a')
-
 const { AutoPassManager } = require('./infra/autopass-manager')
 const { GroupRegistry } = require('./infra/group-registry')
 const { EventRepository } = require('./infra/event-repository')
+const { ClaimRepository } = require('./infra/claim-repository')
 const { GiftRepository } = require('./infra/gift-repository')
 const { EventService } = require('./application/event')
 const { GiftService } = require('./application/gift')
@@ -23,9 +22,10 @@ async function bootstrap(pearStorage) {
 
     const eventRepository = new EventRepository(autoPassManager, groupRegistry)
     const giftRepository = new GiftRepository(autoPassManager)
+    const claimRepository = new ClaimRepository(autoPassManager)
 
     const eventService = new EventService(eventRepository)
-    const giftService = new GiftService(giftRepository, eventRepository)
+    const giftService = new GiftService(giftRepository, eventRepository, claimRepository)
     const inviteService = new InviteService(eventRepository, autoPassManager, groupRegistry)
 
     const handlers = createHandlers({
