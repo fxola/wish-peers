@@ -17,5 +17,14 @@ export interface Gift {
   eventId: string
   name: string
   description: string
+  status: 'available' | 'pending_sync' | 'mine' | 'other' | 'conflicted'
+  createdAt: string
+}
+
+export interface GiftClaim {
+  id: string
+  eventId: string
+  giftId: string
+  claimedBy: string
   createdAt: string
 }

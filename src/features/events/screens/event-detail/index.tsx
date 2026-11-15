@@ -52,7 +52,6 @@ export default function EventDetail() {
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           renderItem={({ item }) => (
             <WishlistItem
-              //@ts-ignore
               gift={item}
               isOwner={vm.isOwner}
               onEdit={() => {}}

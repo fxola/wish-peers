@@ -6,19 +6,23 @@ import { AppIcon } from '@/shared/components/app-icon'
 import { AppText } from '@/shared/components/app-text'
 import { useThemeColors } from '@/shared/hooks/useThemeColors'
 import { colors, spacing } from '@/shared/theme/colors'
-import type { WishlistGift } from '../../events/screens/event-detail/hooks/use-event-detail-controller'
 import { WishlistItemStatus } from './wishlist-item-status'
+import { Gift } from '../schema'
 
 interface Props {
-  gift: WishlistGift
+  gift: Gift
   isOwner: boolean
   onEdit: (id: string) => void
-  onClaim: (id: string) => void
+  onClaim: (giftId: string, eventId: string) => void
   onRelease: (id: string) => void
 }
 
 export function WishlistItem({ gift, isOwner, onEdit, onClaim, onRelease }: Props) {
   const theme = useThemeColors()
+
+  const handleClaim = () => {
+    onClaim(gift.id, gift.eventId)
+  }
 
   return (
     <View style={styles.card}>
@@ -49,7 +53,7 @@ export function WishlistItem({ gift, isOwner, onEdit, onClaim, onRelease }: Prop
           onPress={() => onEdit(gift.id)}
         />
       ) : (
-        <WishlistItemStatus gift={gift} onClaim={onClaim} onRelease={onRelease} />
+        <WishlistItemStatus gift={gift} onClaim={handleClaim} onRelease={onRelease} />
       )}
     </View>
   )

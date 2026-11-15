@@ -5,7 +5,7 @@ import { AppButton } from '@/shared/components/app-button'
 import { AppIcon, IconName } from '@/shared/components/app-icon'
 import { AppText } from '@/shared/components/app-text'
 import { colors, spacing } from '@/shared/theme/colors'
-import type { WishlistGift } from '../../events/screens/event-detail/hooks/use-event-detail-controller'
+import { Gift } from '../schema'
 
 interface StatusPresentation {
   icon: IconName
@@ -15,7 +15,7 @@ interface StatusPresentation {
   action: 'claim' | 'release' | null
 }
 
-const statusConfig: Record<WishlistGift['status'], StatusPresentation> = {
+const statusConfig: Record<Gift['status'], StatusPresentation> = {
   available: {
     icon: 'circle',
     label: 'Available to claim',
@@ -53,7 +53,7 @@ const statusConfig: Record<WishlistGift['status'], StatusPresentation> = {
 }
 
 interface Props {
-  gift: WishlistGift
+  gift: Gift
   onClaim: (id: string) => void
   onRelease: (id: string) => void
 }

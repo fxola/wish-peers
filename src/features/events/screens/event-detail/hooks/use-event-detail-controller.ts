@@ -6,13 +6,10 @@ import { RootStackParamList, ROUTES } from '@/shared/navigation/routes'
 import { useGiftsQuery } from '@/features/gifts/hooks/use-gifts-query'
 import { useMemo } from 'react'
 import { useInviteController } from './use-invite-controller'
+import { useGiftClaimMutation } from '@/features/gifts/hooks/use-gift-claim-mutation'
+import { getGiftStatus } from '@/features/gifts/mappers/gift-status'
+import { Alert } from 'react-native'
 
-export interface WishlistGift {
-  id: string
-  name: string
-  description: string
-  status: 'available' | 'pending_sync' | 'mine' | 'other' | 'conflicted'
-}
 type WishListStatus = 'ready' | 'loading' | 'error'
 
 export const useEventDetailController = () => {
@@ -20,9 +17,17 @@ export const useEventDetailController = () => {
   const { event } = route.params
   const isOwner = event.isOwner
   const addGift = useCreateGiftController(event.id)
+  const { claim } = useGiftClaimMutation()
   const invite = useInviteController(event.id, isOwner)
   const { data, isPending, error, isFetching, isError, refetch } = useGiftsQuery(event.id)
-  const gifts = useMemo(() => data ?? [], [data])
+
+  const gifts = useMemo(() => {
+    const result = (data ?? []).map((g) => ({
+      ...g,
+      status: getGiftStatus(g.id, [], '')
+    }))
+    return result
+  }, [data, getGiftStatus])
 
   const emptyText = isOwner
     ? "Add a gift you'd love and give your friends a little inspiration."
@@ -45,7 +50,20 @@ export const useEventDetailController = () => {
     refetch()
   }
 
-  const claimGift = (id: string) => {}
+  const claimGift = (giftId: string, eventId: string) => {
+    claim.mutate(
+      { eventId, giftId },
+      {
+        onError: (error) => {
+          Alert.alert(
+            'Unable to claim Gift',
+            error instanceof Error ? error.message : 'Please try again.'
+          )
+        }
+      }
+    )
+  }
+
   const releaseGift = (id: string) => {}
 
   return {
